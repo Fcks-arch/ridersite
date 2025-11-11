@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders – Shoe Admin</title>
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .hidden { display:none; }
+    .fade { animation: fadeIn .25s ease; }
+
+    @keyframes fadeIn {
+      from { opacity:0; transform: translateY(6px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    .card { cursor:pointer; transition: transform .18s ease; }
+    .card:hover { transform: scale(1.02); }
+
+    /* ===== Modal Styles ===== */
+    #orderModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    #orderModal.active {
+      display: flex;
+    }
+
+    #orderModal .modal {
+      width: 100%;
+      max-width: 640px;
+      background: white;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    #orderModal h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(108,99,255,0.15);
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn.ghost {
+      background: #f3f4f6;
+      color: var(--text);
+    }
+
+    .btn.ghost:hover {
+      background: #e5e7eb;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(108,99,255,0.25);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="logo">SH</div>
+          <div>
+            <div class="title">Shoe</div>
+            <div class="small">Fleet Admin</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a href="home.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+          <a href="order.html" class="active"><i class="fa-solid fa-box"></i> Orders</a>
+          <a href="riders.html"><i class="fa-solid fa-motorcycle"></i> Riders</a>
+          <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+        </nav>
+
+        <div class="divider"></div>
+      </div>
+
+      <div style="margin-top:auto;">
+        <button class="btn ghost"
+          onclick="window.location.href='login.html'"
+          style="width:100%; display:flex; justify-content:center; align-items:center; gap:10px;">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+
+        <div style="display:flex; gap:10px; align-items:center; margin-top:16px;">
+          <img src="" id="adminPic"
+            style="width:40px; height:40px; border-radius:10px; background:var(--accent);">
+          <div>
+            <div class="small">Admin</div>
+            <div class="muted small" id="adminEmail">shoe@company.com</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+      <div class="topbar">
+        <h2>Orders Overview</h2>
+
+        <div class="top-actions">
+          <button class="btn" id="addOrderBtn">
+            <i class="fa-solid fa-plus"></i> Add Order
+          </button>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card" onclick="showTable('pending')">
+          <div class="left">
+            <div class="badge-circle" style="background:var(--warning);">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div class="kpi"><span>Pending Orders</span><span class="num">8</span></div>
+          </div>
+        </div>
+
+        <div class="card" onclick="showTable('active')">
+          <div class="left">
+            <div class="badge-circle" style="background:var(--accent);">
+              <i class="fa-solid fa-truck"></i>
+            </div>
+            <div class="kpi"><span>Active Deliveries</span><span class="num">5</span></div>
+          </div>
+        </div>
+
+        <div class="card" onclick="showTable('delivered')">
+          <div class="left">
+            <div class="badge-circle" style="background:var(--success);">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <div class="kpi"><span>Delivered</span><span class="num">12</span></div>
+          </div>
+        </div>
+
+        <div class="card" onclick="showTable('cancelled')">
+          <div class="left">
+            <div class="badge-circle" style="background:var(--danger);">
+              <i class="fa-solid fa-xmark"></i>
+            </div>
+            <div class="kpi"><span>Cancelled</span><span class="num">2</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="statusFilter"><i class="fa-solid fa-filter"></i> Filter Status:</label>
+          <select id="statusFilter">
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="on delivery">On Delivery</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div class="search-group">
+          <input type="text" id="searchInput" placeholder="Search order, customer, status..." />
+          <i class="fa-solid fa-search"></i>
+        </div>
+      </div>
+
+      <!-- TABLES -->
+      <div class="panel fade" id="table-pending">
+        <h3>Pending Orders</h3>
+        <table>
+          <thead>
+            <tr><th>Order ID</th><th>Customer</th><th>Item</th><th>Status</th><th>Date</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>#1001</td><td>Jane Doe</td><td>Running Shoes</td>
+              <td><span class="status st-pending">Pending</span></td><td>Nov 3, 2025</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel fade hidden" id="table-active">
+        <h3>Active Deliveries</h3>
+        <table>
+          <thead>
+            <tr><th>Order ID</th><th>Customer</th><th>Rider</th><th>Status</th><th>ETA</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>#0999</td><td>Mark Lee</td><td>Rider 03</td>
+              <td><span class="status st-ondelivery">On Delivery</span></td><td>Today • 3:00 PM</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel fade hidden" id="table-delivered">
+        <h3>Delivered Orders</h3>
+        <table>
+          <thead>
+            <tr><th>Order ID</th><th>Customer</th><th>Item</th><th>Status</th><th>Date</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>#0985</td><td>Sarah Kim</td><td>Trail Shoes</td>
+              <td><span class="status st-delivered">Delivered</span></td><td>Nov 2, 2025</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel fade hidden" id="table-cancelled">
+        <h3>Cancelled Orders</h3>
+        <table>
+          <thead>
+            <tr><th>Order ID</th><th>Customer</th><th>Item</th><th>Status</th><th>Date</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>#0977</td><td>Anna Cruz</td><td>White Sneakers</td>
+              <td><span class="status st-cancel">Cancelled</span></td><td>Nov 1, 2025</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal for Creating New Order -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal">
+      <h3>Create New Order</h3>
+      <form id="createOrderForm" class="form-grid">
+        <div class="field">
+          <label>Customer Name</label>
+          <input type="text" placeholder="Enter customer name" required>
+        </div>
+        <div class="field">
+          <label>Delivery Address</label>
+          <textarea rows="2" placeholder="Enter delivery address" required></textarea>
+        </div>
+        <div class="field">
+          <label>Order Details</label>
+          <textarea rows="2" placeholder="Items, notes, etc." required></textarea>
+        </div>
+        <div class="field">
+          <label>Assign Rider</label>
+          <select required>
+            <option value="">Select Rider</option>
+            <option value="r1">John Reyes</option>
+            <option value="r2">Alex Cruz</option>
+            <option value="r3">Maria Santos</option>
+            <option value="r4">Leo Garcia</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Expected Delivery Date</label>
+          <input type="date" required>
+        </div>
+      </form>
+      <div class="modal-foot">
+        <button class="btn ghost" id="cancelOrder">Cancel</button>
+        <button class="btn" id="saveOrder">Save Order</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // show table function
+    function showTable(type) {
+      const tables = ["pending","active","delivered","cancelled"];
+      tables.forEach(t => {
+        const el = document.getElementById(`table-${t}`);
+        if (type === t) {
+          el.classList.remove("hidden");
+          el.classList.add("fade");
+        } else {
+          el.classList.add("hidden");
+        }
+      });
+    }
+
+    // Highlight active nav
+    const currentPage = window.location.pathname.split("/").pop(); 
+    document.querySelectorAll(".nav a").forEach(link => {
+      if (link.getAttribute("href") === currentPage) {
+        link.classList.add("active");
+      }
+    });
+
+    // Modal open/close behavior
+    const addOrderBtn = document.getElementById("addOrderBtn");
+    const orderModal = document.getElementById("orderModal");
+    const cancelOrder = document.getElementById("cancelOrder");
+    const saveOrder = document.getElementById("saveOrder");
+
+    addOrderBtn.addEventListener("click", () => {
+      orderModal.classList.add("active");
+    });
+
+    cancelOrder.addEventListener("click", () => {
+      orderModal.classList.remove("active");
+    });
+
+    saveOrder.addEventListener("click", (e) => {
+      e.preventDefault();
+      alert("✅ Order has been saved successfully!");
+      orderModal.classList.remove("active");
+    });
+
+    // Load Gmail profile (placeholder until actual auth integration)
+    const adminPic = document.getElementById("adminPic");
+    const adminEmail = document.getElementById("adminEmail");
+    // Example: simulate Gmail profile picture
+    adminPic.src = "https://www.gstatic.com/webp/gallery/1.jpg";
+    adminEmail.textContent = "admin@gmail.com";
+  </script>
+</body>
+</html>

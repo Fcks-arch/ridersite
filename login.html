@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shoe Admin — Login</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #6c63ff 0%, #857bff 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-card {
+      background: var(--panel);
+      width: 100%;
+      max-width: 420px;
+      padding: 40px 30px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      color: var(--text);
+    }
+
+    .login-card .logo {
+      width: 60px;
+      height: 60px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 15px;
+      font-weight: 700;
+      font-size: 24px;
+      color: #fff;
+      margin: 0 auto 20px;
+      box-shadow: 0 4px 12px rgba(108,99,255,0.3);
+    }
+
+    .login-card h2 {
+      margin-bottom: 10px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .login-card p.muted {
+      color: var(--subtext);
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .g_id_signin {
+      width: 100% !important;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 480px) {
+      .login-card { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <div class="logo">SH</div>
+    <h2>Admin Login</h2>
+    <p class="muted">Sign in to your dashboard</p>
+
+    <!-- Google OAuth Login -->
+    <div id="g_id_onload"
+         data-client_id="YOUR_GOOGLE_CLIENT_ID"
+         data-auto_prompt="false"
+         data-callback="handleCredentialResponse">
+    </div>
+
+    <div class="g_id_signin"
+         data-type="standard"
+         data-size="large"
+         data-theme="outline"
+         data-text="signin_with"
+         data-shape="rectangular"
+         data-logo_alignment="left">
+    </div>
+  </div>
+
+<script>
+  function handleCredentialResponse(response) {
+    // Decode the JWT if needed or send to backend for verification
+    const token = response.credential;
+    console.log("JWT Token:", token);
+
+    // Example: Verify email before granting access
+    const allowedAdmins = ["admin@company.com"];
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    if (allowedAdmins.includes(payload.email)) {
+      // Admin authorized → redirect to dashboard
+      window.location.href = "home.html";
+    } else {
+      alert("You are not authorized to access this dashboard.");
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shoe — Settings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="logo">SH</div>
+        <div>
+          <div class="title">Shoe</div>
+          <div class="small">Fleet Admin</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="home.html"><i class="fa-solid fa-home"></i> Dashboard</a>
+        <a href="order.html"><i class="fa-solid fa-box"></i> Orders</a>
+        <a href="riders.html"><i class="fa-solid fa-motorcycle"></i> Riders</a>
+        <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+      </nav>
+
+      <div class="divider"></div>
+    </div>
+
+    <div style="margin-top:auto;">
+      <button class="btn ghost" onclick="window.location.href='login.html'">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+
+      <div class="admin-info" style="margin-top:16px;">
+        <img src="" alt="Admin Avatar"/>
+        <div>
+          <div class="admin-name">Admin</div>
+          <div class="admin-email">shoe@company.com</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <h2 style="font-size:22px; font-weight:700; margin-bottom:6px;">Account Settings</h2>
+    <div class="muted" style="margin-bottom:18px;">Manage your profile, password, and account</div>
+
+    <!-- PERSONAL INFORMATION -->
+    <section class="panel">
+      <h3>Personal Information</h3>
+
+      <div class="field">
+        <label>Full Name</label>
+        <input type="text" value="John Doe">
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input type="text" value="johndoe@example.com">
+      </div>
+
+      <div class="field">
+        <label>Contact Number</label>
+        <input type="text" value="+63 912 345 6789">
+      </div>
+
+      <button class="btn" style="margin-top:10px;">Save Changes</button>
+    </section>
+
+    <!-- ACCOUNT SETTINGS -->
+    <section class="panel">
+      <h3>Account</h3>
+
+      <div class="field">
+        <label>Account Type</label>
+        <input type="text" value="Admin" readonly>
+      </div>
+
+      <div class="field">
+        <label>Change Password</label>
+        <input type="password" placeholder="Enter new password">
+      </div>
+
+      <button class="btn" style="margin-top:10px;">Update Password</button>
+    </section>
+
+    <!-- LOGOUT -->
+    <section class="panel">
+      <h3>Log Out</h3>
+      <p class="muted">Click below to safely end your session.</p>
+      <button class="btn ghost" style="margin-top:10px;">Log Out</button>
+    </section>
+  </main>
+
+</div>
+
+<script>
+  // Highlight current page in sidebar
+  const currentPage = window.location.pathname.split("/").pop();
+  const navLinks = document.querySelectorAll(".nav a");
+  navLinks.forEach(link => {
+    if(link.getAttribute("href") === currentPage){
+      link.classList.add("active");
+    }
+  });
+</script>
+
+</body>
+</html>

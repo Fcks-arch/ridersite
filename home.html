@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shoe Dashboard</title>
+
+  <!-- ✅ FIXED ICONS – guaranteed working FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- ✅ UPDATED SIDEBAR (No New Order Button) -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="logo">SH</div>
+          <div>
+            <div class="title">Shoe</div>
+            <div class="small">Fleet Admin</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a href="home.html"><i class="fa-solid fa-home"></i> Dashboard</a>
+          <a href="order.html"><i class="fa-solid fa-box"></i> Orders</a>
+          <a href="riders.html"><i class="fa-solid fa-motorcycle"></i> Riders</a>
+          <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+        </nav>
+
+        <div class="divider"></div>
+      </div>
+
+      <div style="margin-top:auto;">
+        <button class="btn ghost" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;"
+                onclick="window.location.href='login.html'">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-top:16px;">
+          <img src="" style="width:40px;height:40px;border-radius:10px;background:var(--accent);" />
+          <div>
+            <div class="small">Admin</div>
+            <div class="muted small">shoe@company.com</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+
+    <!-- ✅ MAIN DASHBOARD CONTENT -->
+    <main class="main">
+      <div class="topbar">
+        <h2>Dashboard Overview</h2>
+        <div class="top-actions">
+          <button class="btn"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+        </div>
+      </div>
+
+      <div class="cards">
+
+        <div class="card">
+          <div class="left">
+            <div class="badge-circle" style="background: var(--accent);">
+              <i class="fa-solid fa-box"></i>
+            </div>
+            <div class="kpi">
+              <span>Total Orders</span>
+              <span class="num">24</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="left">
+            <div class="badge-circle" style="background: var(--success);">
+              <i class="fa-solid fa-user-check"></i>
+            </div>
+            <div class="kpi">
+              <span>Active Riders</span>
+              <span class="num">6</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="left">
+            <div class="badge-circle" style="background: var(--warning);">
+              <i class="fa-solid fa-truck"></i>
+            </div>
+            <div class="kpi">
+              <span>Pending Deliveries</span>
+              <span class="num">4</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- Filters -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="statusFilter"><i class="fa-solid fa-filter"></i> Filter Status:</label>
+          <select id="statusFilter">
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="on delivery">On Delivery</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div class="search-group">
+          <input type="text" id="searchInput" placeholder="Search order, customer, rider..." />
+          <i class="fa-solid fa-search"></i>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Recent Orders</h3>
+
+        <table id="ordersTable">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Rider</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>#1001</td>
+              <td>Jane Doe</td>
+              <td>Rider 02</td>
+              <td><span class="status st-pending">Pending</span></td>
+              <td>Nov 3, 2025</td>
+            </tr>
+
+            <tr>
+              <td>#1000</td>
+              <td>Mark Lee</td>
+              <td>Rider 03</td>
+              <td><span class="status st-ondelivery">On Delivery</span></td>
+              <td>Nov 3, 2025</td>
+            </tr>
+
+            <tr>
+              <td>#0999</td>
+              <td>Sarah Kim</td>
+              <td>Rider 05</td>
+              <td><span class="status st-delivered">Delivered</span></td>
+              <td>Nov 2, 2025</td>
+            </tr>
+
+            <tr>
+              <td>#0998</td>
+              <td>David Cruz</td>
+              <td>Rider 01</td>
+              <td><span class="status st-cancel">Cancelled</span></td>
+              <td>Nov 1, 2025</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+
+  <!-- ✅ Table Filter Script -->
+  <script>
+    const statusFilter = document.getElementById("statusFilter");
+    const searchInput = document.getElementById("searchInput");
+    const table = document.getElementById("ordersTable").getElementsByTagName("tbody")[0];
+
+    function filterTable() {
+      const filterValue = statusFilter.value.toLowerCase();
+      const searchValue = searchInput.value.toLowerCase();
+      const rows = table.getElementsByTagName("tr");
+
+      for (let i = 0; i < rows.length; i++) {
+        const cells = rows[i].getElementsByTagName("td");
+        const id = cells[0].textContent.toLowerCase();
+        const customer = cells[1].textContent.toLowerCase();
+        const rider = cells[2].textContent.toLowerCase();
+        const status = cells[3].textContent.toLowerCase();
+
+        const sMatch = filterValue === "all" || status.includes(filterValue);
+        const qMatch = id.includes(searchValue) || customer.includes(searchValue) || rider.includes(searchValue);
+
+        rows[i].style.display = sMatch && qMatch ? "" : "none";
+      }
+    }
+
+    statusFilter.addEventListener("change", filterTable);
+    searchInput.addEventListener("input", filterTable);
+
+    
+  
+  const currentPage = window.location.pathname.split("/").pop(); 
+  const navLinks = document.querySelectorAll(".nav a");
+
+  navLinks.forEach(link => {
+    if (link.getAttribute("href") === currentPage) {
+      link.classList.add("active");
+    }
+  });
+
+  </script>
+
+
+</body>
+</html>

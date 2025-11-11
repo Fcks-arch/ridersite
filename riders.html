@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riders Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://kit.fontawesome.com/a81368914c.js" crossorigin="anonymous"></script>
+  <style>
+    .card { cursor: pointer; transition: transform 0.2s ease; }
+    .card:hover { transform: translateY(-3px); }
+    .card.active { outline: 3px solid var(--accent); }
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .filter-group label {
+      font-weight: 600;
+      margin-right: 6px;
+      color: var(--text);
+    }
+    .search-group {
+      position: relative;
+    }
+    .search-group input {
+      padding: 10px 36px 10px 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: #f9fafb;
+      color: var(--text);
+      outline: none;
+    }
+    .search-group i {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="logo">SH</div>
+          <div>
+            <div class="title">Shoe</div>
+            <div class="small">Fleet Admin</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a href="home.html"><i class="fa-solid fa-home"></i> Dashboard</a>
+          <a href="order.html"><i class="fa-solid fa-box"></i> Orders</a>
+          <a href="riders.html"><i class="fa-solid fa-motorcycle"></i> Riders</a>
+          <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+        </nav>
+
+        <div class="divider"></div>
+      </div>
+
+      <div style="margin-top:auto;">
+        <button class="btn ghost" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;"
+                onclick="window.location.href='login.html'">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-top:16px;">
+          <img src="" style="width:40px;height:40px;border-radius:10px;background:var(--accent);" />
+          <div>
+            <div class="small">Admin</div>
+            <div class="muted small">shoe@company.com</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <h2>Riders Management</h2>
+      </div>
+
+      <div class="rider-actions">
+        <button class="btn" id="assignRiderBtn"><i class="fas fa-plus"></i> Assign Rider</button>
+      </div>
+
+      <div class="cards">
+        <div class="card" data-status="active">
+          <div class="left">
+            <div class="badge-circle" style="background: var(--success);">
+              <i class="fas fa-motorcycle"></i>
+            </div>
+            <div class="kpi">
+              <span>Active Riders</span>
+              <span class="num">12</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-status="ondelivery">
+          <div class="left">
+            <div class="badge-circle" style="background: var(--warning);">
+              <i class="fas fa-box"></i>
+            </div>
+            <div class="kpi">
+              <span>On Delivery</span>
+              <span class="num">5</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-status="offline">
+          <div class="left">
+            <div class="badge-circle" style="background: var(--danger);">
+              <i class="fas fa-power-off"></i>
+            </div>
+            <div class="kpi">
+              <span>Offline Riders</span>
+              <span class="num">3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="partnerFilter"><i class="fas fa-filter"></i> Partner:</label>
+          <select id="partnerFilter">
+            <option value="all">All</option>
+            <option value="grab">Grab</option>
+            <option value="lalamove">Lalamove</option>
+            <option value="own">Own Delivery Unit</option>
+          </select>
+        </div>
+
+        <div class="search-group">
+          <input type="text" id="riderSearch" placeholder="Search Rider..." />
+          <i class="fas fa-search"></i>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Rider List</h3>
+        <table id="ridersTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Partner</th>
+              <th>Status</th>
+              <th>Current Delivery</th>
+              <th>Rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-status="active">
+              <td>R001</td>
+              <td>John Reyes</td>
+              <td>Grab</td>
+              <td><span class="status st-active">Available</span></td>
+              <td>—</td>
+              <td>⭐⭐⭐⭐☆ (4.2)</td>
+            </tr>
+            <tr data-status="ondelivery">
+              <td>R002</td>
+              <td>Alex Cruz</td>
+              <td>Own Delivery Unit</td>
+              <td><span class="status st-ondelivery">On Delivery</span></td>
+              <td>Order #1023</td>
+              <td>⭐⭐⭐⭐⭐ (4.8)</td>
+            </tr>
+            <tr data-status="offline">
+              <td>R003</td>
+              <td>Maria Santos</td>
+              <td>Lalamove</td>
+              <td><span class="status st-offline">Offline</span></td>
+              <td>—</td>
+              <td>⭐⭐⭐☆☆ (3.6)</td>
+            </tr>
+            <tr data-status="ondelivery">
+              <td>R004</td>
+              <td>Leo Garcia</td>
+              <td>Grab</td>
+              <td><span class="status st-ondelivery">On Delivery</span></td>
+              <td>Order #1027</td>
+              <td>⭐⭐⭐⭐ (4.0)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const tableRows = document.querySelectorAll('#ridersTable tbody tr');
+    const cards = document.querySelectorAll('.card');
+    const partnerFilter = document.getElementById("partnerFilter");
+    const riderSearch = document.getElementById("riderSearch");
+
+    function filterRiders() {
+      const partnerVal = partnerFilter.value.toLowerCase();
+      const searchVal = riderSearch.value.toLowerCase();
+      const activeCard = document.querySelector('.card.active');
+      const statusVal = activeCard ? activeCard.dataset.status : "all";
+
+      tableRows.forEach(row => {
+        const name = row.cells[1].textContent.toLowerCase();
+        const partner = row.cells[2].textContent.toLowerCase();
+        const status = row.dataset.status.toLowerCase();
+
+        const matchesSearch = name.includes(searchVal) || row.cells[0].textContent.toLowerCase().includes(searchVal);
+        const matchesPartner = partnerVal === "all" || partner.includes(partnerVal);
+        const matchesStatus = statusVal === "all" || status === statusVal;
+
+        row.style.display = (matchesSearch && matchesPartner && matchesStatus) ? "" : "none";
+      });
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        cards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        filterRiders();
+      });
+    });
+
+    partnerFilter.addEventListener("change", filterRiders);
+    riderSearch.addEventListener("input", filterRiders);
+
+    const currentPage = window.location.pathname.split("/").pop(); 
+  const navLinks = document.querySelectorAll(".nav a");
+
+  navLinks.forEach(link => {
+    if (link.getAttribute("href") === currentPage) {
+      link.classList.add("active");
+    }
+  });
+  </script>
+</body>
+</html>
